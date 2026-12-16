@@ -18,7 +18,21 @@ import Course.Week07Covering
 import Course.Week08FreeGroups
 import Course.Week09Homology
 import Course.Week10SurfaceGroups
+import Course.Week11Covering
+import Course.Week11Monodromy
+import Course.Week11Completions
 import Course.Week12Deck
+import Course.Week12Coverings
+import Course.Week12Slsc
+import Course.Week12Completions
+import Course.Week12Universal
+import Course.Week12UniversalMathlib
+import Course.Week11Examples
+import Course.Week12Examples
 import Course.Week13MayerVietoris
+import Course.Week11Groupoid
+import Course.Week13Chains
+import Course.Week13Completions
+import Course.Week13Definitions
 
 /-! The course *Topology 1* in Lean, week by week; `Course/README.md` says how to read it. -/

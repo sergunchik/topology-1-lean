@@ -65,6 +65,7 @@ Each statement of the book that is proved here, with the Lean declarations that 
 | Exercise 4.E1 | `exr-4-unit` | [`Path.refl_trans_eq`](Course/Week04.lean#L756-L765), [`Path.trans_refl_eq`](Course/Week04.lean#L767-L776) |
 | Exercise 4.E10 | `exr-4-hopf` | [`conj_i_eq`](Course/Week04More.lean#L1187-L1196) |
 | Proposition 5.2 | `prop:attach-injects` | [`attach_inl_injective`](Course/Week05.lean#L2272-L2277), [`attach_inr_injOn`](Course/Week05.lean#L2279-L2286), [`attach_inl_isClosedMap`](Course/Week05.lean#L2288-L2339), [`attach_inr_isOpen_image`](Course/Week05.lean#L2341-L2379) |
+| Example 5.13 | `ex:surfaces` | [`pi1_klein`](Course/Week12Examples.lean#L279-L286) |
 | Definition 5.17 | `def:presentation` | [`Surface.Presentation`](Course/Week05.lean#L159-L162), [`Surface.IsSurface`](Course/Week05.lean#L172-L175) |
 | Example 5.19 | `ex:standard-presentations` | [`Surface.sphere`](Course/Week05.lean#L227-L228), [`Surface.torusWord`](Course/Week05.lean#L234-L241), [`Surface.crossWord`](Course/Week05.lean#L246-L250) |
 | Definition 5.21 | `def:elementary` | [`Surface.Move`](Course/Week05.lean#L270-L319), [`Surface.Elementary`](Course/Week05.lean#L321-L323) |
@@ -148,5 +149,45 @@ Each statement of the book that is proved here, with the Lean declarations that 
 | Homework 9.H10 | `hw-9-10` | [`GraphZ.H0_equiv`](Course/Week09Homology.lean#L894-L948) |
 | Theorem 10.16 | `thm:surface-groups` | [`Crosscap.crosscap_ab`](Course/Week10SurfaceGroups.lean#L210-L243) |
 | Corollary 10.17 | `cor:surface-abelian` | [`surface_ab`](Course/Week10SurfaceGroups.lean#L76-L95) |
-| Theorem 12.10 | `thm:deck-group` | [`deck_group`](Course/Week12Deck.lean#L170-L211) |
-| Lemma 13.2 | `lem:mv-ses` | [`mv_ses`](Course/Week13MayerVietoris.lean#L52-L90) |
+| Proposition 11.1 | `prop:G-mod-H` | [`G_mod_H`](Course/Week11Covering.lean#L412-L482) |
+| Definition 11.2 | `def:action` | [`continuousAction_orbit`](Course/Week11Completions.lean#L402-L418), [`IsCoveringSpaceAction.isOpenMap_orbitProj`](Course/Week11Covering.lean#L232-L250) |
+| Proposition 11.3 | `prop:orbit-stabiliser` | [`orbit_stabiliser`](Course/Week11Covering.lean#L484-L536) |
+| Definition 11.5 | `def:covering-space-action` | [`IsCoveringSpaceAction`](Course/Week11Covering.lean#L204-L210) |
+| Proposition 11.6 | `prop:quotient-covering` | [`quotient_covering`](Course/Week11Covering.lean#L252-L330) |
+| Example 11.7 | `ex:covering-actions` | [`coveringSpaceAction_of_continuousAction`](Course/Week11Examples.lean#L95-L101), [`antipodal_quotient_covering`](Course/Week11Examples.lean#L153-L155), [`isCovering_of_openMap_orbits`](Course/Week11Examples.lean#L163-L239), [`translation_real_isCoveringSpaceAction`](Course/Week11Examples.lean#L260-L278), [`translation_isCoveringSpaceAction`](Course/Week11Examples.lean#L314-L345) |
+| Proposition 11.8 | `prop:covering-elementary` | [`covering_elementary`](Course/Week11Covering.lean#L165-L171) |
+| Definition 11.9 | `def:covering-category` | [`Covering.instCategory`](Course/Week11Completions.lean#L308-L316) |
+| Proposition 11.11 | `prop:fibre-functor` | [`fibreFunctor_map_val`](Course/Week11Completions.lean#L277-L283), [`fibreNatTrans_app_val`](Course/Week11Completions.lean#L329-L333), [`fibreFunctorCov`](Course/Week11Completions.lean#L335-L355) |
+| Proposition 11.12 | `prop:lifting-correspondence` | [`lifting_correspondence`](Course/Week11Completions.lean#L166-L223), [`simplyConnected_univCover`](Course/Week12Universal.lean#L464-L491) |
+| Corollary 11.13 | `cor:rpn-pi1` | [`pi1_projective_space`](Course/Week12Examples.lean#L300-L308) |
+| Theorem 11.14 | `thm:monodromy-action` | [`monodromy_isPretransitive`](Course/Week11Monodromy.lean#L312-L317), [`stabiliser_conj`](Course/Week11Monodromy.lean#L319-L328) |
+| Theorem 11.15 | `thm:lifting-criterion` | [`lifting_criterion`](Course/Week11Monodromy.lean#L442-L453) |
+| Corollary 11.16 | `cor:lift-simply-connected` | [`lift_simply_connected_iff`](Course/Week11Monodromy.lean#L470-L480) |
+| Definition 11.17 | `def:full-faithful` | [`IsFaithful`](Course/Week13Definitions.lean#L66-L70), [`IsFull`](Course/Week13Definitions.lean#L72-L76), [`IsFullyFaithful`](Course/Week13Definitions.lean#L78-L85) |
+| Definition 11.19 | `def:equivalence` | [`IsEssentiallySurjective`](Course/Week11Completions.lean#L532-L539), [`IsEquivalenceOfCategories`](Course/Week11Covering.lean#L547-L554) |
+| Proposition 11.20 | `prop:equivalence-criterion` | [`equivalence_criterion`](Course/Week11Covering.lean#L568-L643) |
+| Proposition 11.21 | `prop:connected-groupoid` | [`connected_groupoid_restriction`](Course/Week11Completions.lean#L502-L519) |
+| Definition 11.22 | `def:slsc` | [`SemilocallySimplyConnected`](Course/Week12Slsc.lean#L26-L32) |
+| Example 11.25 | `ex:monodromy` | [`monodromy_exp_stabilizer`](Course/Week11Examples.lean#L468-L478), [`monodromy_pow_rotation`](Course/Week11Examples.lean#L724-L732), [`monodromy_pow_stabilizer`](Course/Week11Examples.lean#L756-L764), [`monodromy_pow_transitive`](Course/Week11Examples.lean#L766-L775) |
+| Theorem 12.1 | `thm:functor-covering` | [`isCovering_pt`](Course/Week12Universal.lean#L346-L353), [`continuous_tautLift`](Course/Week12Universal.lean#L416-L443) |
+| Theorem 12.2 | `thm:universal-cover-exists` | [`exists_universal_cover`](Course/Week12Universal.lean#L495-L514), [`exists_universal_cover`](Course/Week12UniversalMathlib.lean#L42-L386) |
+| Definition 12.4 | `def:covering-morphism` | [`IsCoveringIsomorphism`](Course/Week12Completions.lean#L66-L72) |
+| Theorem 12.5 | `thm:covering-homomorphism` | [`covering_morphism_isCovering`](Course/Week12Completions.lean#L313-L334), [`covering_homomorphism_iso`](Course/Week12Completions.lean#L344-L368), [`isomorphic_iff_conjugate`](Course/Week12Completions.lean#L370-L405) |
+| Corollary 12.6 | `cor:universal` | [`universal_cover_book`](Course/Week12Completions.lean#L415-L443) |
+| Definition 12.7 | `def:deck` | [`deckGroup`](Course/Week12Coverings.lean#L234-L248) |
+| Proposition 12.8 | `prop:deck-free` | [`deck_free`](Course/Week11Completions.lean#L65-L104), [`deck_fixed_point_eq_id`](Course/Week11Covering.lean#L180-L195) |
+| Definition 12.9 | `def:normal-covering` | [`IsNormalCovering`](Course/Week12Completions.lean#L452-L457) |
+| Theorem 12.10 | `thm:deck-group` | [`deck_group_universal_all`](Course/Week12Completions.lean#L590-L598), [`deck_group_book`](Course/Week12Completions.lean#L600-L621) |
+| Definition 12.14 | `def:local-system` | [`LocalSystem`](Course/Week13Definitions.lean#L126-L132) |
+| Example 12.15 | `ex:local-systems` | [`constantLocalSystem_eq`](Course/Week13Definitions.lean#L154-L157), [`coveringLocalSystem_obj`](Course/Week13Definitions.lean#L167-L170) |
+| Theorem 12.16 | `thm:pi1-quotient` | [`pi1_quotient`](Course/Week12Coverings.lean#L367-L409) |
+| Example 12.17 | `ex:covering-quotients` | [`pi1_real_quotient`](Course/Week12Examples.lean#L110-L116), [`pi1_lattice_quotient`](Course/Week12Examples.lean#L118-L126), [`klein_relation`](Course/Week12Examples.lean#L173-L178), [`klein_nonabelian`](Course/Week12Examples.lean#L272-L277), [`pi1_klein`](Course/Week12Examples.lean#L279-L286), [`pi1_projective_space`](Course/Week12Examples.lean#L300-L308), [`pi1_lens`](Course/Week12Examples.lean#L366-L375) |
+| Definition 12.20 | `def:proper-action` | [`IsProperAction`](Course/Week13Definitions.lean#L211-L218) |
+| Lemma 13.10 | `lem:mv-ses` | [`mv_ses_subspace`](Course/Week13Completions.lean#L287-L333), [`mv_ses`](Course/Week13MayerVietoris.lean#L62-L100), [`mv_short_exact_complexes`](Course/Week13MayerVietoris.lean#L222-L239) |
+| Theorem 13.11 | `thm:mayer-vietoris` | [`mayer_vietoris`](Course/Week13Completions.lean#L875-L970) |
+| Definition 13.17 | `def:bump` | [`AffineDisc.sign_ne_zero`](Course/Week13Definitions.lean#L328-L334), [`bumpMap_toFun`](Course/Week13Definitions.lean#L379-L399), [`bumpMap_eq_of_not_mem_openCube`](Course/Week13Definitions.lean#L401-L408), [`bumpMap_eq_of_not_mem_interior`](Course/Week13Definitions.lean#L410-L419) |
+| Lemma 13.19 | `lem:gl-plus` | [`glPlus_isPathConnected`](Course/Week13Chains.lean#L570-L591) |
+| Lemma 13.24 | `lem:compact-support` | [`compact_support_cycle`](Course/Week13Chains.lean#L93-L102), [`compact_support_cycle_zero`](Course/Week13Chains.lean#L104-L113), [`compact_support_subspace`](Course/Week13Completions.lean#L335-L371) |
+| Definition 13.36 | `def:mapping-cone` | [`MappingCone`](Course/Week13Definitions.lean#L257-L263) |
+| Definition 13.39 | `def:cohomology` | [`cobd_cobd`](Course/Week13Chains.lean#L136-L143), [`cohomology`](Course/Week13Chains.lean#L179-L181) |
+| Lemma 13.40 | `lem:evaluation` | [`evaluation_exists_unique`](Course/Week13Chains.lean#L241-L254), [`evaluation_natural`](Course/Week13Chains.lean#L346-L355) |

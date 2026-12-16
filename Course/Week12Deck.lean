@@ -15,7 +15,9 @@ This file proves the algebraic core of a statement of week 12 of the book.
   `deck_translation_exists`); sending `g` to it is a homomorphism from `N(H)` onto the
   automorphisms, with kernel `H` (`deck_normalizer_hom_exists`, `deck_group`). That the fibre of a
   covering is such a right `π₁`-set, with `H = p_* π₁(X̃, e)` (`thm:monodromy-action`), and that a
-  deck transformation is an automorphism of it (`thm:fibre-functor-ff`) are not formalised here.
+  deck transformation is an automorphism of it are not in this file: `Week12Coverings.deck_group`
+  proves them (by the naturality of the fibre functor, `Week11Monodromy.map_transport`, not by
+  `thm:fibre-functor-ff`), and `Week12Completions.deck_group_book` has the whole theorem.
 
 The proof was found by a computer program (an automated prover), and Lean checks it like every
 proof here.
