@@ -943,14 +943,17 @@ noncomputable def stereographic1 : Homeomorph circleMinusN ℝ where
   -- vanish (`circleMinusN_ne_one`; Analysis I, Mathlib's `Continuous.div`, through the bridges).
   continuous_toFun :=
     cont_of_mathlib circleMinusN_toMathlib real_toMathlib
-      (Continuous.div (by fun_prop) (by fun_prop) circleMinusN_ne_one)
+      (Continuous.div (f := fun q : circleMinusN => q.1.1) (g := fun q : circleMinusN => 1 - q.1.2)
+        (by fun_prop) (by fun_prop) circleMinusN_ne_one)
   -- `τ` is continuous into the plane, coordinate by coordinate (denominator `u² + 1 > 0`), and
   -- so into the subspace `S¹ ∖ {N}` (`Continuous.subtype_mk`).
   continuous_invFun :=
     cont_of_mathlib real_toMathlib circleMinusN_toMathlib
-      (Continuous.subtype_mk (by
-        refine Continuous.prodMk ?_ ?_ <;>
-          exact Continuous.div (by fun_prop) (by fun_prop) (fun u => by positivity)) _)
+      (Continuous.subtype_mk (Continuous.prodMk
+        (Continuous.div (f := fun u : ℝ => 2 * u) (g := fun u : ℝ => u ^ 2 + 1)
+          (by fun_prop) (by fun_prop) (fun u => by positivity))
+        (Continuous.div (f := fun u : ℝ => u ^ 2 - 1) (g := fun u : ℝ => u ^ 2 + 1)
+          (by fun_prop) (by fun_prop) (fun u => by positivity))) _)
 
 /-- The 2-sphere minus its north pole, `S² ∖ {N}`, `N = (0, 0, 1)`, a subspace of
 `ℝ³ = ℝ × ℝ²`. Mathlib: `Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1` minus a point. -/
@@ -1032,13 +1035,21 @@ noncomputable def stereographic2 : Homeomorph sphere2MinusN (ℝ × ℝ) where
   -- denominators `1 - z` and `‖w‖² + 1` do not vanish.
   continuous_toFun :=
     cont_of_mathlib sphere2MinusN_toMathlib plane_toMathlib
-      (Continuous.prodMk (Continuous.div (by fun_prop) (by fun_prop) sphere2MinusN_ne_one)
-        (Continuous.div (by fun_prop) (by fun_prop) sphere2MinusN_ne_one))
+      (Continuous.prodMk
+        (Continuous.div (f := fun q : sphere2MinusN => q.1.1) (g := fun q : sphere2MinusN => 1 - q.1.2.2)
+          (by fun_prop) (by fun_prop) sphere2MinusN_ne_one)
+        (Continuous.div (f := fun q : sphere2MinusN => q.1.2.1) (g := fun q : sphere2MinusN => 1 - q.1.2.2)
+          (by fun_prop) (by fun_prop) sphere2MinusN_ne_one))
   continuous_invFun :=
     cont_of_mathlib plane_toMathlib sphere2MinusN_toMathlib
-      (Continuous.subtype_mk (by
-        refine Continuous.prodMk ?_ (Continuous.prodMk ?_ ?_) <;>
-          exact Continuous.div (by fun_prop) (by fun_prop) (fun w => by positivity)) _)
+      (Continuous.subtype_mk (Continuous.prodMk
+        (Continuous.div (f := fun w : ℝ × ℝ => 2 * w.1) (g := fun w : ℝ × ℝ => w.1 ^ 2 + w.2 ^ 2 + 1)
+          (by fun_prop) (by fun_prop) (fun w => by positivity))
+        (Continuous.prodMk
+          (Continuous.div (f := fun w : ℝ × ℝ => 2 * w.2) (g := fun w : ℝ × ℝ => w.1 ^ 2 + w.2 ^ 2 + 1)
+            (by fun_prop) (by fun_prop) (fun w => by positivity))
+          (Continuous.div (f := fun w : ℝ × ℝ => w.1 ^ 2 + w.2 ^ 2 - 1) (g := fun w : ℝ × ℝ => w.1 ^ 2 + w.2 ^ 2 + 1)
+            (by fun_prop) (by fun_prop) (fun w => by positivity)))) _)
 
 end Stereographic
 

@@ -497,7 +497,7 @@ theorem euclid_toMathlib (n : ℕ) :
 `A ⊆ X` is Mathlib's subspace topology for `m` (`subspace_toMathlib`). -/
 theorem subspace_toMathlib_of [TopSpace X] {m : TopologicalSpace X}
     (h : (‹TopSpace X›).toMathlib = m) (A : Set X) :
-    (subspace A).toMathlib = @instTopologicalSpaceSubtype X A m := by
+    (subspace A).toMathlib = @instTopologicalSpaceSubtype X (· ∈ A) m := by
   rw [subspace_toMathlib, h]
 
 /-- The sphere `Sⁿ = {x ∈ ℝⁿ⁺¹ : |x| = 1}`, with the subspace topology. Mathlib:

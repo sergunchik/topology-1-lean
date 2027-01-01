@@ -476,16 +476,22 @@ theorem continuous_ray {W : Type*} [TopologicalSpace W] {f g : W → ℝ × ℝ}
     _root_.Continuous (fun w => ray (f w) (g w)) := by
   -- Step 1. `N(w) = |f(w) - g(w)|` is continuous (arithmetic and `√`) …
   have hN : _root_.Continuous
-      (fun w => √(((f w).1 - (g w).1) ^ 2 + ((f w).2 - (g w).2) ^ 2)) := by fun_prop
+      (fun w => √(((f w).1 - (g w).1) ^ 2 + ((f w).2 - (g w).2) ^ 2)) :=
+    Real.continuous_sqrt.comp (((hf.fst.sub hg.fst).pow 2).add ((hf.snd.sub hg.snd).pow 2))
   -- … and never `0`, because `f(w) ≠ g(w)` (`dist_sq_pos`).
   have hN0 : ∀ w, √(((f w).1 - (g w).1) ^ 2 + ((f w).2 - (g w).2) ^ 2) ≠ 0 := fun w =>
     (Real.sqrt_pos.mpr (dist_sq_pos (hne w))).ne'
   -- Step 2. So `u(w) = (f(w) - g(w))/N(w)` is continuous, coordinate by coordinate: a quotient
   -- of continuous functions whose denominator does not vanish.
-  have hdir : _root_.Continuous (fun w => dir (f w) (g w)) :=
-    ((hf.fst.sub hg.fst).div hN hN0).prodMk ((hf.snd.sub hg.snd).div hN hN0)
+  have hdir : _root_.Continuous (fun w => dir (f w) (g w)) := by
+    unfold dir
+    exact ((hf.fst.sub hg.fst).div hN hN0).prodMk ((hf.snd.sub hg.snd).div hN hN0)
   -- Step 3. `r = (x, u) ↦ x + t u` composed with `w ↦ (f(w), u(w))`: continuous
   -- (`continuous_exitPoint`).
+  have hcomp : (fun w => ray (f w) (g w)) =
+      (fun q : (ℝ × ℝ) × (ℝ × ℝ) => exitPoint q.1 q.2) ∘ fun w => (f w, dir (f w) (g w)) := by
+    funext w; rfl
+  rw [hcomp]
   exact continuous_exitPoint.comp (hf.prodMk hdir)
 
 end Brouwer

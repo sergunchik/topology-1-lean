@@ -12,8 +12,8 @@ Each statement of the book that is proved here, with the Lean declarations that 
 | Proposition 1.8 | `prop-1n-composite` | [`continuous_id`](Course/Week01.lean#L276-L278), [`Continuous.comp`](Course/Week01.lean#L280-L285) |
 | Proposition 1.9 | `prop-1n-7` | [`continuous_of_closed_cover`](Course/Week01.lean#L696-L726), [`continuous_of_open_cover`](Course/Week01.lean#L728-L749) |
 | Proposition 1.10 | `prop-1n-8` | [`homeomorph_iff_isOpenMap`](Course/Week01.lean#L795-L819), [`isOpenMap_iff_isClosedMap`](Course/Week01.lean#L821-L836) |
-| Example 1.11 | `ex-1n-9` | [`homeoIooReal`](Course/Week01Examples.lean#L691-L734), [`homeoSquareDisc`](Course/Week01Examples.lean#L932-L953) |
-| Example 1.12 | `ex-1n-10` | [`id_discrete_real_not_homeomorph`](Course/Week01Examples.lean#L974-L996), [`expIco_not_homeomorph`](Course/Week01Examples.lean#L1215-L1223) |
+| Example 1.11 | `ex-1n-9` | [`homeoIooReal`](Course/Week01Examples.lean#L691-L735), [`homeoSquareDisc`](Course/Week01Examples.lean#L933-L954) |
+| Example 1.12 | `ex-1n-10` | [`id_discrete_real_not_homeomorph`](Course/Week01Examples.lean#L975-L997), [`expIco_not_homeomorph`](Course/Week01Examples.lean#L1216-L1224) |
 | Proposition 1.14 | `prop-1-5` | [`Words.dist_eq_zero`](Course/Week01.lean#L1140-L1149), [`Words.dist_ultra`](Course/Week01.lean#L1151-L1175), [`Words.isBase_cylinders`](Course/Week01.lean#L1229-L1243), [`Words.isClosed_cylinder`](Course/Week01.lean#L1245-L1261) |
 | Proposition 1.15 | `prop-1-8` | [`PAdic.ball_eq`](Course/Week01.lean#L1374-L1383), [`PAdic.isBase_classes`](Course/Week01.lean#L1388-L1408), [`PAdic.isClosed_class`](Course/Week01.lean#L1410-L1433) |
 | Example 1.18 | `ex-1-11` | [`inter_condition_of_nested`](Course/Week01Examples.lean#L330-L347), [`Words.cylinders_inter_condition`](Course/Week01Examples.lean#L381-L391), [`PAdic.classes_inter_condition`](Course/Week01Examples.lean#L441-L445), [`Ico_inter_Ico_mem`](Course/Week01Examples.lean#L452-L456) |
@@ -35,7 +35,7 @@ Each statement of the book that is proved here, with the Lean declarations that 
 | Proposition 2.16 | `prop:pullback-top` | [`fibreProduct_universal`](Course/Week02Glue.lean#L140-L162) |
 | Theorem 2.18 | `thm:pushout-top` | [`Pushout`](Course/Week02Glue.lean#L209-L213), [`pushout_universal`](Course/Week02Glue.lean#L279-L297) |
 | Definition 2.19 | `def:adjunction` | [`AdjunctionSpace`](Course/Week02Glue.lean#L299-L306) |
-| Proposition 2.22 | `prop:stereographic` | [`stereographic1`](Course/Week02Glue.lean#L914-L953), [`stereographic2`](Course/Week02Glue.lean#L1001-L1041) |
+| Proposition 2.22 | `prop:stereographic` | [`stereographic1`](Course/Week02Glue.lean#L914-L956), [`stereographic2`](Course/Week02Glue.lean#L1004-L1052) |
 | Definition 2.24 | `def:cut-point` | [`IsCutPoint`](Course/Week02Glue.lean#L389-L394) |
 | Theorem 2.25 | `thm:one-dimensional` | [`real_not_homeomorph_Ico01`](Course/Week02Glue.lean#L822-L830), [`real_not_homeomorph_I`](Course/Week02Glue.lean#L832-L840), [`I_not_homeomorph_Ico01`](Course/Week02Glue.lean#L842-L858) |
 | Remark 2.26 | `rem:non-cut-count` | [`isCutPoint_Ico01`](Course/Week02Glue.lean#L779-L796), [`not_isCutPoint_I_end`](Course/Week02Glue.lean#L798-L820), [`not_isCutPoint_S1`](Course/Week06Circle.lean#L384-L386) |
@@ -96,8 +96,8 @@ Each statement of the book that is proved here, with the Lean declarations that 
 | Corollary 6.17 | `cor:circle-consequences` | [`pi1Torus`](Course/Week06Circle.lean#L82-L87), [`S1_not_homotopyEquivalent_torus`](Course/Week06Circle.lean#L136-L145), [`pi1Cylinder`](Course/Week06Circle.lean#L193-L204), [`pi1Plane0`](Course/Week06Circle.lean#L332-L335) |
 | Proposition 6.19 | `prop:retract-pi1` | [`retract_pi1`](Course/Week06Brouwer.lean#L209-L229) |
 | Theorem 6.21 | `thm:no-retraction-2` | [`no_retraction_D2`](Course/Week06Brouwer.lean#L328-L356) |
-| Corollary 6.22 | `cor:brouwer-from-retraction` | [`Brouwer.ray_mem`](Course/Week06Brouwer.lean#L433-L436), [`Brouwer.ray_of_mem_S1`](Course/Week06Brouwer.lean#L438-L459), [`Brouwer.continuous_ray`](Course/Week06Brouwer.lean#L469-L489) |
-| Corollary 6.23 | `cor:brouwer-2` | [`brouwer_D2`](Course/Week06Brouwer.lean#L493-L520) |
+| Corollary 6.22 | `cor:brouwer-from-retraction` | [`Brouwer.ray_mem`](Course/Week06Brouwer.lean#L433-L436), [`Brouwer.ray_of_mem_S1`](Course/Week06Brouwer.lean#L438-L459), [`Brouwer.continuous_ray`](Course/Week06Brouwer.lean#L469-L495) |
+| Corollary 6.23 | `cor:brouwer-2` | [`brouwer_D2`](Course/Week06Brouwer.lean#L499-L526) |
 | Exercise 6.E3 | `exr-6-basepoint` | [`beta_congr`](Course/Week06Invariance.lean#L147-L152), [`beta_refl`](Course/Week06Invariance.lean#L154-L159), [`beta_trans`](Course/Week06Invariance.lean#L161-L169) |
 | Homework 6.H3 | `hw-6-3` | [`Path.pmul_homotopic_trans`](Course/Week03Hot.lean#L597-L601), [`pi1_mul_comm`](Course/Week03Hot.lean#L603-L613) |
 | Theorem 7.1 | `thm:generation` | [`generation_groupoid`](Course/Week07Spheres.lean#L257-L401), [`generation`](Course/Week07Spheres.lean#L403-L455) |
@@ -124,11 +124,11 @@ Each statement of the book that is proved here, with the Lean declarations that 
 | Lemma 7.24 | `lem:covering-interval` | [`section_eq_const`](Course/Week07Covering.lean#L903-L923), [`IsCovering.trivial_over_I`](Course/Week07Covering.lean#L969-L1172) |
 | Definition 7.25 | `def:universal-cover` | [`IsUniversalCover`](Course/Week07Covering.lean#L1256-L1261) |
 | Exercise 7.E1 | `exr-6-antipodal` | [`homotopic_of_ne_neg`](Course/Week07Spheres.lean#L1138-L1200) |
-| Example 8.14 | `ex:familiar-presentations` | [`Presentations.cyc_equiv`](Course/Week08FreeGroups.lean#L195-L218), [`Presentations.tor_equiv`](Course/Week08FreeGroups.lean#L277-L295), [`Presentations.ab_infinite_order`](Course/Week08FreeGroups.lean#L329-L337) |
+| Example 8.14 | `ex:familiar-presentations` | [`Presentations.cyc_equiv`](Course/Week08FreeGroups.lean#L197-L220), [`Presentations.tor_equiv`](Course/Week08FreeGroups.lean#L279-L297), [`Presentations.ab_infinite_order`](Course/Week08FreeGroups.lean#L331-L339) |
 | Definition 8.15 | `def:free-abelian` | [`abEquiv`](Course/Week08FreeGroups.lean#L117-L126) |
 | Proposition 8.16 | `prop:rank` | [`rank_unique`](Course/Week08FreeGroups.lean#L97-L103) |
-| Exercise 8.E4 | `exr-8-free-rank` | [`free_rank`](Course/Week08FreeGroups.lean#L130-L139), [`subsingleton_of_comm`](Course/Week08FreeGroups.lean#L141-L153) |
-| Exercise 8.E7 | `exr-8-pingpong` | [`PingPong.pingpong`](Course/Week08FreeGroups.lean#L387-L422) |
+| Exercise 8.E4 | `exr-8-free-rank` | [`free_rank`](Course/Week08FreeGroups.lean#L130-L141), [`subsingleton_of_comm`](Course/Week08FreeGroups.lean#L143-L155) |
+| Exercise 8.E7 | `exr-8-pingpong` | [`PingPong.pingpong`](Course/Week08FreeGroups.lean#L389-L424) |
 | Lemma 9.4 | `lem:boundaries-are-cycles` | [`range_le_ker`](Course/Week09Homology.lean#L65-L73) |
 | Lemma 9.8 | `lem:chain-map-homology` | [`induced_map_exists_unique`](Course/Week09Homology.lean#L88-L133), [`functoriality`](Course/Week09Homology.lean#L135-L170) |
 | Lemma 9.13 | `lem:chain-homotopy` | [`homotopic_maps_agree`](Course/Week09Homology.lean#L174-L209) |
@@ -147,8 +147,8 @@ Each statement of the book that is proved here, with the Lean declarations that 
 | Homework 9.H4 | `hw-9-4` | [`connecting_map_exists_unique`](Course/Week09Homology.lean#L1184-L1247), [`zigzag_exact`](Course/Week09Homology.lean#L1305-L1447) |
 | Homework 9.H9 | `hw-9-9` | [`euler_number_eq_alternating_dim`](Course/Week09Homology.lean#L1008-L1058) |
 | Homework 9.H10 | `hw-9-10` | [`GraphZ.H0_equiv`](Course/Week09Homology.lean#L894-L948) |
-| Theorem 10.16 | `thm:surface-groups` | [`Crosscap.crosscap_ab`](Course/Week10SurfaceGroups.lean#L210-L243) |
-| Corollary 10.17 | `cor:surface-abelian` | [`surface_ab`](Course/Week10SurfaceGroups.lean#L76-L95) |
+| Theorem 10.16 | `thm:surface-groups` | [`Crosscap.crosscap_ab`](Course/Week10SurfaceGroups.lean#L211-L244) |
+| Corollary 10.17 | `cor:surface-abelian` | [`surface_ab`](Course/Week10SurfaceGroups.lean#L76-L96) |
 | Proposition 11.1 | `prop:G-mod-H` | [`G_mod_H`](Course/Week11Covering.lean#L412-L482) |
 | Definition 11.2 | `def:action` | [`continuousAction_orbit`](Course/Week11Completions.lean#L402-L418), [`IsCoveringSpaceAction.isOpenMap_orbitProj`](Course/Week11Covering.lean#L232-L250) |
 | Proposition 11.3 | `prop:orbit-stabiliser` | [`orbit_stabiliser`](Course/Week11Covering.lean#L484-L536) |

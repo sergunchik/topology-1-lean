@@ -37,7 +37,7 @@ lake exe cache get
 The last command downloads Mathlib already compiled (several gigabytes). Open the folder in VS
 Code, then a file in `Course/`. The command `lake build` checks every file.
 
-Lean v4.34.1, Mathlib v4.34.1.
+Lean v4.37.0, Mathlib v4.37.0.
 
 ## Who wrote them
 

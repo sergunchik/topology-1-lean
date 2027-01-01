@@ -1037,9 +1037,9 @@ def pi1MulEquiv (x : X) : pi1 x ≃* @FundamentalGroup X t.toMathlib x := by
   -- The map `[f] ↦ [f̄]`, well defined because `f ≃ₚ g` gives `f̄ ≃ₚ ḡ`.
   { toFun := Quotient.lift
       (fun f : Path x x =>
-        (_root_.Path.Homotopic.Quotient.mk f.symm.toMathlib : FundamentalGroup X x))
-      (fun _ _ h => _root_.Path.Homotopic.Quotient.eq.mpr
-        (Path.homotopic_iff_mathlib.mp (Path.Homotopic.symm₂ h)))
+        FundamentalGroup.fromPath (_root_.Path.Homotopic.Quotient.mk f.symm.toMathlib))
+      (fun _ _ h => congrArg FundamentalGroup.fromPath (_root_.Path.Homotopic.Quotient.eq.mpr
+        (Path.homotopic_iff_mathlib.mp (Path.Homotopic.symm₂ h))))
     -- Its inverse is again `[q] ↦ [q̄]`, since `f̄̄ = f`.
     invFun := fun p => Quotient.lift
       (fun q : _root_.Path x x => (⟦(Path.ofMathlib q).symm⟧ : PathClass x x))
@@ -1052,16 +1052,17 @@ def pi1MulEquiv (x : X) : pi1 x ≃* @FundamentalGroup X t.toMathlib x := by
       rw [Path.ofMathlib_toMathlib, Path.symm_symm]
     right_inv := by
       intro p
+      cases p with | of p =>
       induction p using _root_.Path.Homotopic.Quotient.ind with | _ q => ?_
-      show _root_.Path.Homotopic.Quotient.mk (Path.ofMathlib q).symm.symm.toMathlib = _
+      show FundamentalGroup.fromPath (_root_.Path.Homotopic.Quotient.mk (Path.ofMathlib q).symm.symm.toMathlib) = _
       rw [Path.symm_symm, Path.toMathlib_ofMathlib]
     -- It is a homomorphism because `(f · g)‾ = ḡ · f̄` (`Path.trans_symm_eq`).
     map_mul' := by
       intro a b
       induction a using Quotient.ind with | _ f => ?_
       induction b using Quotient.ind with | _ g => ?_
-      show _root_.Path.Homotopic.Quotient.mk (f.trans g).symm.toMathlib =
-        _root_.Path.Homotopic.Quotient.mk (g.symm.toMathlib.trans f.symm.toMathlib)
+      show FundamentalGroup.fromPath (_root_.Path.Homotopic.Quotient.mk (f.trans g).symm.toMathlib) =
+        FundamentalGroup.fromPath (_root_.Path.Homotopic.Quotient.mk (g.symm.toMathlib.trans f.symm.toMathlib))
       rw [Path.trans_symm_eq, Path.toMathlib_trans] }
 
 end Bridge

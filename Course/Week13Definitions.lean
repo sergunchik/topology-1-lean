@@ -167,7 +167,7 @@ def coveringLocalSystem {E : Type u} [TopSpace E] {p : E → X} (hp : IsCovering
 /-- Check: the group at `x` of the local system of a covering is the free abelian group on the
 fibre over `x` (`ex:local-systems`, in part). -/
 theorem coveringLocalSystem_obj {E : Type u} [TopSpace E] {p : E → X} (hp : IsCovering p) (x : X) :
-    (coveringLocalSystem hp).obj x = AddCommGrpCat.of (FreeAbelianGroup (Fibre hp x)) := rfl
+    (coveringLocalSystem hp).obj x = AddCommGrpCat.of (FreeAddCommGroup (Fibre hp x)) := rfl
 
 end LocalSystem
 

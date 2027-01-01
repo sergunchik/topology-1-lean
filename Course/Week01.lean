@@ -520,7 +520,7 @@ theorem isOpen_subspace_iff {V : Set A} :
 
 Lean: `‹TopSpace X›` is the topology of `X` that Lean has found, written out. -/
 theorem subspace_toMathlib (A : Set X) :
-    (subspace A).toMathlib = @instTopologicalSpaceSubtype X A (‹TopSpace X›).toMathlib := by
+    (subspace A).toMathlib = @instTopologicalSpaceSubtype X (· ∈ A) (‹TopSpace X›).toMathlib := by
   -- Mathlib's open sets of `A` are also the `ι⁻¹(U)` with `U` open (`isOpen_induced_iff`).
   let _ := (‹TopSpace X›).toMathlib
   apply TopologicalSpace.ext
@@ -1196,7 +1196,7 @@ theorem ball_eq_cylinder (w : ℕ → A) (n : ℕ) :
   -- first `n` letters (`dist_le_iff`) iff `v` begins with `w 0 ⋯ w (n - 1)`. (Lean: `change`
   -- restates the goal in a form equal to it by definition.)
   ext v
-  change dist w v < _ ↔ ∀ i : Fin n, v i = w i
+  change dist w v < (1 / 2 : ℝ) ^ n ↔ ∀ i : Fin n, v i = w i
   rw [dist_lt_iff, dist_le_iff]
   constructor
   · intro h i; exact (h i i.2).symm
@@ -1378,7 +1378,7 @@ theorem ball_eq (a : ℤ) (k : ℕ) :
   -- The book's proof: `d_p(a, n) < p^{-k}` says `v_p(n - a) > k` (`abs_lt_iff`), that is,
   -- `p^{k+1}` divides `n - a` (which is `-(a - n)`).
   ext n
-  change abs p (a - n) < _ ↔ _
+  change abs p (a - n) < (p : ℝ) ^ (-(k : ℤ)) ↔ _
   rw [abs_lt_iff, ← neg_sub, dvd_neg]
   rfl
 
@@ -1405,7 +1405,7 @@ theorem isBase_classes : @IsBase ℤ (metric p).toTopSpace (classes (p := p)) :=
     apply hεU
     change dist p a n < ε
     have : (p : ℝ) ^ (-(k : ℤ)) = (p : ℝ)⁻¹ ^ k := by rw [zpow_neg, zpow_natCast, inv_pow]
-    exact lt_trans (show dist p a n < _ from hn) (this ▸ hk)
+    exact lt_trans (show dist p a n < (p : ℝ) ^ (-(k : ℤ)) from hn) (this ▸ hk)
 
 /-- `prop-1-8`: each residue class is closed: its complement is the union of the other classes
 mod `p^{k+1}`, each open. -/

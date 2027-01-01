@@ -105,12 +105,12 @@ theorem rank_unique {m n : ℕ} (e : (Fin m → ℤ) ≃+ (Fin n → ℤ)) : m =
 /-! ## The free abelian group (`def:free-abelian`) -/
 
 /-- From `F(S)^ab` to `ℤ^S`: the homomorphism the universal property gives to `s ↦ e_s`. -/
-noncomputable def abToFun (S : Type*) [DecidableEq S] : FreeAbelianGroup S →+ (S → ℤ) :=
-  FreeAbelianGroup.lift fun s => Pi.single s 1
+noncomputable def abToFun (S : Type*) [DecidableEq S] : FreeAddCommGroup S →+ (S → ℤ) :=
+  FreeAddCommGroup.lift fun s => Pi.single s 1
 
 /-- From `ℤ^S` to `F(S)^ab`, `f ↦ ∑ f(s) s`. -/
-noncomputable def funToAb (S : Type*) [Fintype S] : (S → ℤ) →+ FreeAbelianGroup S where
-  toFun f := ∑ s, f s • FreeAbelianGroup.of s
+noncomputable def funToAb (S : Type*) [Fintype S] : (S → ℤ) →+ FreeAddCommGroup S where
+  toFun f := ∑ s, f s • FreeAddCommGroup.of s
   map_zero' := by simp
   map_add' f g := by simp [add_smul, Finset.sum_add_distrib]
 
@@ -118,9 +118,9 @@ noncomputable def funToAb (S : Type*) [Fintype S] : (S → ℤ) →+ FreeAbelian
 composites fix the generators, so they are the identity by the uniqueness half of each universal
 property. -/
 noncomputable def abEquiv (S : Type*) [Fintype S] [DecidableEq S] :
-    FreeAbelianGroup S ≃+ (S → ℤ) :=
+    FreeAddCommGroup S ≃+ (S → ℤ) :=
   AddMonoidHom.toAddEquiv (abToFun S) (funToAb S)
-    (FreeAbelianGroup.lift_ext _ _ fun t => by
+    (FreeAddCommGroup.lift_ext _ _ fun t => by
       simp [abToFun, funToAb, Pi.single_apply])
     (AddMonoidHom.functions_ext _ _ _ fun t x => by
       ext s; by_cases h : s = t <;> simp [abToFun, funToAb, Pi.single_apply, h])
@@ -132,8 +132,10 @@ isomorphism induces `F(S)^ab ≅ F(T)^ab`, that is `ℤ^S ≅ ℤ^T`, and `prop:
 theorem free_rank {S T : Type*} [Fintype S] [Fintype T] (e : FreeGroup S ≃* FreeGroup T) :
     Fintype.card S = Fintype.card T := by
   classical
-  have a : FreeAbelianGroup S ≃+ FreeAbelianGroup T :=
-    MulEquiv.toAdditive (MulEquiv.abelianizationCongr e)
+  have a : FreeAddCommGroup S ≃+ FreeAddCommGroup T :=
+    FreeAddCommGroup.freeAddCommGroupEquivAdditive.trans
+      ((MulEquiv.toAdditive (MulEquiv.abelianizationCongr e)).trans
+        FreeAddCommGroup.freeAddCommGroupEquivAdditive.symm)
   exact rank_unique
     (((LinearEquiv.funCongrLeft ℤ ℤ (Fintype.equivFin S)).toAddEquiv.trans (abEquiv S).symm).trans
       (a.trans ((abEquiv T).trans (LinearEquiv.funCongrLeft ℤ ℤ (Fintype.equivFin T)).symm.toAddEquiv)))

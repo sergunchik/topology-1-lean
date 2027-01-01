@@ -829,8 +829,8 @@ theorem mvEL_bijective (U V : Set X) (k : ℕ) : Function.Bijective (mvEL U V k)
 
 /-- `mvEL` sends `0` to `0`. -/
 theorem mvEL_zero (U V : Set X) (k : ℕ) : mvEL U V k 0 = 0 := by
-  have h1 : homEquiv ↥U k (0 : homology ↥U k × homology ↥V k).1 = 0 := map_zero _
-  have h2 : homEquiv ↥V k (0 : homology ↥U k × homology ↥V k).2 = 0 := map_zero _
+  have h1 : homEquiv ↥U k (0 : homology ↥U k × homology ↥V k).1 = 0 := (homEquiv ↥U k).map_zero
+  have h2 : homEquiv ↥V k (0 : homology ↥U k × homology ↥V k).2 = 0 := (homEquiv ↥V k).map_zero
   unfold mvEL
   rw [h1, h2]
   exact map_zero (prodEquiv (A := fun n => Chain ↥U n) (B := fun n => Chain ↥V n)
@@ -931,7 +931,7 @@ theorem mayer_vietoris (U V : Set X) (hsmall : ∀ k : ℕ, Function.Bijective (
     rw [LinearMap.mem_range, LinearMap.mem_ker]
     exact exact_fun (mvEL U V (n + 1)) (eS (n + 1)).symm (homEquiv ↥(U ∩ V) n).symm
       (mvPsi U V (n + 1)) (conn n) (nhPsi U V (n + 1)) (δ n) (mvEL_bijective U V (n + 1)).2
-      (eS (n + 1)).symm.injective (homEquiv ↥(U ∩ V) n).symm.injective (map_zero _)
+      (eS (n + 1)).symm.injective (homEquiv ↥(U ∩ V) n).symm.injective (homEquiv ↥(U ∩ V) n).symm.map_zero
       (fun x => ((eS (n + 1)).eq_symm_apply.mpr (mvEL_psi U V (n + 1) x)))
       (fun x => (hconn n x).symm)
       (fun y' => LinearMap.mem_range.symm.trans

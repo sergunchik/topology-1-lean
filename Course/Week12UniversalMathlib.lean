@@ -28,7 +28,7 @@ The proof is Gemini 4 Carbon's, of 2026-12-07, ported here with its name changed
 docstring added: the proof text is unchanged. Lean checks it like every proof here, and the
 statement is the one that was given, unchanged. No second model has read its mathematics, and the
 rule "honest proofs, as in the course" is met for the statement only, not for the proof. The
-proof was written on Lean and Mathlib v4.36.0 and builds unchanged on v4.34.1, the version of
+proof was written on Lean and Mathlib v4.36.0 and builds unchanged on v4.37.0, the version of
 this course.
 -/
 import Mathlib

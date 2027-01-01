@@ -49,24 +49,25 @@ because every morphism of `𝒢` is. -/
 @[instance_reducible] noncomputable def vertexGroupObj_groupoid (x : C) :
     Groupoid (VertexGroupoid x) :=
   Groupoid.ofIsIso fun {_ _} f =>
-    ⟨⟨show End x from CategoryTheory.inv (show x ⟶ x from f),
-      IsIso.hom_inv_id (show x ⟶ x from f), IsIso.inv_hom_id (show x ⟶ x from f)⟩⟩
+    ⟨⟨End.of (CategoryTheory.inv (f : End x).asHom),
+      End.ext (IsIso.hom_inv_id (f : End x).asHom),
+      End.ext (IsIso.inv_hom_id (f : End x).asHom)⟩⟩
 
 /-- The inclusion of `𝒢(x, x)`, as a groupoid with one object, into `𝒢`: the one object goes to
 `x`, and an arrow `x → x` to itself. -/
 def vertexInclusion (x : C) : VertexGroupoid x ⥤ C where
   obj _ := x
-  map f := show x ⟶ x from f
+  map f := (f : End x).asHom
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- The inclusion is full: it is the identity on the morphisms `x → x`. -/
 theorem vertexInclusion_full (x : C) : (vertexInclusion x).Full where
-  map_surjective g := ⟨g, rfl⟩
+  map_surjective g := ⟨End.of g, rfl⟩
 
 /-- The inclusion is faithful: it is the identity on the morphisms `x → x`. -/
 theorem vertexInclusion_faithful (x : C) : (vertexInclusion x).Faithful where
-  map_injective h := h
+  map_injective h := End.ext h
 
 /-- The inclusion is essentially surjective, since `𝒢` is connected: every object `d` is
 isomorphic to `x` by an arrow `x → d`, which is an isomorphism because `𝒢` is a groupoid. -/

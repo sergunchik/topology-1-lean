@@ -493,7 +493,7 @@ theorem vertexRestriction_obj_V (x : C) (F : C ⥤ Type (max u s)) :
 
 /-- Unfolding: `g ∈ 𝒢(x, x)` acts on `F(x)` by `F(g)`. -/
 theorem vertexRestriction_obj_ρ (x : C) (F : C ⥤ Type (max u s)) (g : End x) :
-    ((vertexRestriction.{u, v, s} x).obj F).ρ g = F.map (show x ⟶ x from g) := rfl
+    ((vertexRestriction.{u, v, s} x).obj F).ρ g = End.of (F.map g.asHom) := rfl
 
 /-- Unfolding: the image of a natural transformation `η` is its component `η_x`. -/
 theorem vertexRestriction_map_hom (x : C) {F F' : C ⥤ Type (max u s)} (η : F ⟶ F') :

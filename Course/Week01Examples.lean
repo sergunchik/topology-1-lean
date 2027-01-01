@@ -724,7 +724,8 @@ noncomputable def homeoIooReal : Homeomorph (Ioo (-1 : ℝ) 1) ℝ where
   -- `f` is continuous: a quotient of continuous functions whose denominator `1 - |x|` does not
   -- vanish on `(-1, 1)` (Analysis I, through the bridges).
   continuous_toFun := continuous_of_mathlib' (subspace_real_toMathlib _) real_toMathlib
-    (Continuous.div (by fun_prop) (by fun_prop)
+    (Continuous.div (f := fun x : Ioo (-1 : ℝ) 1 => x.1) (g := fun x : Ioo (-1 : ℝ) 1 => 1 - |x.1|)
+      (by fun_prop) (by fun_prop)
       fun x => (sub_pos.mpr (abs_lt_one_of_mem_Ioo x.2)).ne')
   -- `g` is continuous: `y/(1 + |y|)` is a quotient with denominator `1 + |y| > 0`
   -- (Analysis I); and a continuous map into `ℝ` with values in `(-1, 1)` is continuous as a map

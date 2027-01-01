@@ -36,35 +36,35 @@ def relator (g : ℕ) : FreeGroup (Fin g ⊕ Fin g) :=
       (FreeGroup.of (Sum.inr i))⁻¹).prod
 
 /-- A surjective homomorphism induces a surjective one on abelianisations. -/
-theorem ab_map_surjective {G H : Type*} [Group G] [Group H] (f : G →* H) (hf : Function.Surjective f) : Function.Surjective (Abelianization.map f) := by
+theorem ab_map_surjective {G H : Type*} [Group G] [Group H] (f : G →* H) (hf : Function.Surjective f) : Function.Surjective (Group.Abelianization.map f) := by
   intro x
   induction x using QuotientGroup.induction_on with
   | H h =>
     obtain ⟨g, rfl⟩ := hf h
-    exact ⟨Abelianization.of g, Abelianization.map_of f g⟩
+    exact ⟨Group.Abelianization.of g, Group.Abelianization.map_of f g⟩
 
 /-- If every relator dies in `F(S)^ab`, the map `F(S)^ab → ⟨S ∣ R⟩^ab` is injective: the map
 back, from `⟨S ∣ R⟩` to `F(S)^ab`, exists because the relators die there, and the composite fixes
 the generators. -/
-theorem presented_ab_injective {α : Type*} (rels : Set (FreeGroup α)) (h : ∀ r ∈ rels, (Abelianization.of r : Abelianization (FreeGroup α)) = 1) : Function.Injective (Abelianization.map (PresentedGroup.mk rels)) := by
-  let p : FreeGroup α →* Abelianization (FreeGroup α) := Abelianization.of
+theorem presented_ab_injective {α : Type*} (rels : Set (FreeGroup α)) (h : ∀ r ∈ rels, (Group.Abelianization.of r : Group.Abelianization (FreeGroup α)) = 1) : Function.Injective (Group.Abelianization.map (PresentedGroup.mk rels)) := by
+  let p : FreeGroup α →* Group.Abelianization (FreeGroup α) := Group.Abelianization.of
   have hker : Subgroup.normalClosure rels ≤ p.ker := by
     apply Subgroup.normalClosure_le_normal
     intro r hr
     exact MonoidHom.mem_ker.mpr (h r hr)
-  let b : PresentedGroup rels →* Abelianization (FreeGroup α) :=
+  let b : PresentedGroup rels →* Group.Abelianization (FreeGroup α) :=
     QuotientGroup.lift _ p (fun x hx => MonoidHom.mem_ker.mp (hker hx))
-  let r : Abelianization (PresentedGroup rels) →* Abelianization (FreeGroup α) :=
-    Abelianization.lift b
-  have hr : r.comp (Abelianization.map (PresentedGroup.mk rels)) = MonoidHom.id _ := by
-    apply Abelianization.hom_ext
+  let r : Group.Abelianization (PresentedGroup rels) →* Group.Abelianization (FreeGroup α) :=
+    Group.Abelianization.lift b
+  have hr : r.comp (Group.Abelianization.map (PresentedGroup.mk rels)) = MonoidHom.id _ := by
+    apply Group.Abelianization.hom_ext
     apply MonoidHom.ext
     intro x
     rfl
   intro x y hxy
   have hxy' := congrArg r hxy
-  change (r.comp (Abelianization.map (PresentedGroup.mk rels))) x =
-    (r.comp (Abelianization.map (PresentedGroup.mk rels))) y at hxy'
+  change (r.comp (Group.Abelianization.map (PresentedGroup.mk rels))) x =
+    (r.comp (Group.Abelianization.map (PresentedGroup.mk rels))) y at hxy'
   simpa only [hr, MonoidHom.id_apply] using hxy'
 
 /-- A homomorphism from `F(S)` to an abelian group kills `[a₁, b₁] ⋯ [a_g, b_g]`: read additively,
@@ -76,11 +76,11 @@ theorem relator_map_eq_one (g : ℕ) {A : Type*} [CommGroup A] (f : FreeGroup (F
 /-- `π₁(#_g T²)^ab ≅ ℤ^{2g}` (`cor:surface-abelian`, its first half), for the presentation
 `⟨a₁, b₁, …, a_g, b_g ∣ [a₁, b₁] ⋯ [a_g, b_g]⟩` of `thm:surface-groups`. -/
 theorem surface_ab (g : ℕ) :
-    Nonempty (Additive (Abelianization (PresentedGroup {relator g})) ≃+ (Fin g ⊕ Fin g → ℤ)) := by
+    Nonempty (Additive (Group.Abelianization (PresentedGroup {relator g})) ≃+ (Fin g ⊕ Fin g → ℤ)) := by
   classical
   let α := Fin g ⊕ Fin g
   let rels : Set (FreeGroup α) := {relator g}
-  let F := Abelianization.map (PresentedGroup.mk rels)
+  let F := Group.Abelianization.map (PresentedGroup.mk rels)
   have hsurj : Function.Surjective F :=
     ab_map_surjective (PresentedGroup.mk rels)
       (PresentedGroup.mk_surjective rels)
@@ -90,9 +90,10 @@ theorem surface_ab (g : ℕ) :
     have hr' : r = relator g := Set.mem_singleton_iff.mp hr
     subst r
     exact relator_map_eq_one g
-      (Abelianization.of : FreeGroup α →* Abelianization (FreeGroup α))
+      (Group.Abelianization.of : FreeGroup α →* Group.Abelianization (FreeGroup α))
   let e := MulEquiv.ofBijective F ⟨hinj, hsurj⟩
-  exact ⟨(MulEquiv.toAdditive e.symm).trans (Week08FreeGroups.abEquiv α)⟩
+  exact ⟨((MulEquiv.toAdditive e.symm).trans FreeAddCommGroup.freeAddCommGroupEquivAdditive.symm).trans
+    (Week08FreeGroups.abEquiv α)⟩
 
 /-! ### The non-orientable half: `k + 1` projective planes -/
 
@@ -102,15 +103,15 @@ namespace Crosscap
 def relator (k : ℕ) : FreeGroup (Fin (k + 1)) :=
   (List.ofFn fun i : Fin (k + 1) => FreeGroup.of i ^ 2).prod
 
-abbrev crosscapAb (k : ℕ) := Additive (Abelianization (PresentedGroup {relator k}))
+abbrev crosscapAb (k : ℕ) := Additive (Group.Abelianization (PresentedGroup {relator k}))
 
-def crosscapGen (k : ℕ) (i : Fin (k + 1)) : crosscapAb k := Additive.ofMul (Abelianization.of (PresentedGroup.of (rels := {relator k}) i))
+def crosscapGen (k : ℕ) (i : Fin (k + 1)) : crosscapAb k := Additive.ofMul (Group.Abelianization.of (PresentedGroup.of (rels := {relator k}) i))
 
 def crosscapModelGen (k : ℕ) : Fin (k + 1) → (Fin k → ℤ) × ZMod 2 := Fin.cases ((fun _ : Fin k => (-1 : ℤ)), (1 : ZMod 2)) (fun i => (Pi.single i (1 : ℤ), (0 : ZMod 2)))
 
 theorem crosscap_hom_ext (k : ℕ) {A : Type*} [AddCommGroup A] (F G : crosscapAb k →+ A) (h : ∀ i, F (crosscapGen k i) = G (crosscapGen k i)) : F = G := by
   have hm : F.toMultiplicativeRight = G.toMultiplicativeRight := by
-    apply Abelianization.hom_ext
+    apply Group.Abelianization.hom_ext
     apply PresentedGroup.ext
     intro i
     exact congrArg Multiplicative.ofAdd (h i)
@@ -127,7 +128,7 @@ theorem crosscap_lift (k : ℕ) {A : Type*} [AddCommGroup A] (f : Fin (k + 1) �
     subst r
     exact hrel
   let p : PresentedGroup {relator k} →* Multiplicative A := PresentedGroup.toGroup h
-  refine ⟨(Abelianization.lift p).toAdditiveLeft, ?_⟩
+  refine ⟨(Group.Abelianization.lift p).toAdditiveLeft, ?_⟩
   intro i
   simp [crosscapGen, p, g]
 
@@ -194,10 +195,10 @@ theorem crosscap_model_lift (k : ℕ) {A : Type*} [AddCommGroup A] (f : Fin (k +
   simp [G]
 
 theorem crosscap_relation (k : ℕ) : (2 : ℕ) • (∑ i : Fin (k + 1), crosscapGen k i) = 0 := by
-  let f : FreeGroup (Fin (k + 1)) →* Abelianization (PresentedGroup {relator k}) :=
-    Abelianization.of.comp (PresentedGroup.mk {relator k})
+  let f : FreeGroup (Fin (k + 1)) →* Group.Abelianization (PresentedGroup {relator k}) :=
+    Group.Abelianization.of.comp (PresentedGroup.mk {relator k})
   have h : f (relator k) = 1 := by
-    change Abelianization.of ((PresentedGroup.mk {relator k}) (relator k)) = 1
+    change Group.Abelianization.of ((PresentedGroup.mk {relator k}) (relator k)) = 1
     rw [PresentedGroup.one_of_mem (Set.mem_singleton (relator k)), map_one]
   change f (List.ofFn (fun i : Fin (k + 1) => FreeGroup.of i ^ 2)).prod = 1 at h
   rw [f.map_list_prod, List.map_ofFn, List.prod_ofFn] at h
@@ -214,7 +215,7 @@ group is a map on the generators with `2 (f a₁ + ⋯ + f a_m) = 0`; the model 
 generators `(-1, …, -1; 1)` and `(eᵢ; 0)`, which satisfy it, and both composites of the two maps
 fix the generators. -/
 theorem crosscap_ab (k : ℕ) :
-    Nonempty (Additive (Abelianization (PresentedGroup {relator k})) ≃+ (Fin k → ℤ) × ZMod 2) := by
+    Nonempty (Additive (Group.Abelianization (PresentedGroup {relator k})) ≃+ (Fin k → ℤ) × ZMod 2) := by
   classical
   have hm : (2 : ℕ) • (∑ i : Fin (k + 1), crosscapModelGen k i) = 0 := by
     rw [crosscap_model_sum]
